@@ -23,6 +23,19 @@ date: 2026-10-26 03:05:00
   <p>The rest follows from that. How those systems get onto the cloud, how they stay stable, and how they keep improving after go-live. We treat this as one delivery chain rather than handing it between three different vendors.</p>
 </div>
 
+<section class="ht-founder" aria-labelledby="founder-name">
+  <div class="ht-founder__portrait">
+    <img src="../images/founder-zhang-suhao.jpg" alt="Zhang Suhao, founder of Huantuo Technology" width="900" height="900" loading="lazy" decoding="async">
+  </div>
+  <div class="ht-founder__content">
+    <span class="ht-kicker">Founder</span>
+    <h2 id="founder-name" class="ht-founder__name">Zhang Suhao</h2>
+    <p class="ht-founder__role">Founder, Huantuo Technology</p>
+    <p class="ht-founder__lead">Bring AI into day-to-day operations and deliver systems that run, meet acceptance criteria and keep improving.</p>
+    <p>Zhang Suhao founded Huantuo Technology to turn AI demonstrations into productive business systems, with a focus on real enterprise needs, engineering delivery and practical results.</p>
+  </div>
+</section>
+
 <div class="section-head" style="margin-top: 64px;">
   <h2>What we do</h2>
   <p>Six directions. Each can be taken on its own, or chained into one project.</p>

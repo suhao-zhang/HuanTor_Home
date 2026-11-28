@@ -33,6 +33,11 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
       '  <link rel="stylesheet" href="' + prefix + 'css/site.css">\n</head>');
   }
 
+  if (out.indexOf('js/ui-i18n.js') === -1) {
+    out = out.replace('</body>',
+      '  <script src="' + prefix + 'js/ui-i18n.js" defer></script>\n</body>');
+  }
+
   if (out.indexOf('js/site.js') === -1 && /<\/body>/i.test(out)) {
     out = out.replace(/<\/body>/i,
       '  <script src="' + prefix + 'js/site.js" defer></script>\n</body>');

@@ -1,5 +1,6 @@
+<% var htmlLang = page.lang || (String(page.path || '').indexOf('en/') === 0 ? 'en' : 'zh-CN'); %>
 <!DOCTYPE html>
-<html lang="<%= config.language || 'zh-CN' %>">
+<html lang="<%= htmlLang %>">
 <%- partial('_partial/head') %>
 <body class="preset-<%= theme.preset || 'enterprise' %>">
 <a class="skip-link" href="#main"><%= __('skip_to_content') %></a>

@@ -158,13 +158,10 @@ function rewriteHrefs(html) {
   });
 }
 
-function langSwitch(isEn, routePath) {
-  if (!isEn) {
-    return '<a class="ht-lang-switch" href="/en/" hreflang="en" title="Switch to English">EN</a>';
-  }
-  const mate = PAIRS[routePath];
-  const href = mate ? '/' + mate.replace(/index\.html$/, '') : '/';
-  return '<a class="ht-lang-switch" href="' + href + '" hreflang="zh-CN" title="切换到中文">中文</a>';
+function langSwitch(isEn) {
+  const label = isEn ? '中文' : 'EN';
+  const title = isEn ? '切换到中文界面' : 'Switch interface to English';
+  return '<button type="button" class="ht-lang-switch" data-ui-lang-toggle title="' + title + '" aria-label="' + title + '" aria-pressed="' + isEn + '">' + label + '</button>';
 }
 
 function hreflangTags(routePath) {
@@ -242,7 +239,7 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
   }
 
   /* 3) 语言切换：优先插在暗色开关前，其次 CTA 前，最后汉堡按钮前 */
-  const tag = '  ' + langSwitch(isEn, routePath) + '\n';
+  const tag = '  ' + langSwitch(isEn) + '\n';
   if (/<button id="theme-toggle"/.test(out)) out = out.replace(/(\s*)(<button id="theme-toggle")/, '\n' + tag.trimEnd() + '$1$2');
   else if (/<a class="btn [^"]*nav-cta"/.test(out)) out = out.replace(/(\s*)(<a class="btn [^"]*nav-cta")/, '\n' + tag.trimEnd() + '$1$2');
   else out = out.replace(/(\s*)(<button id="nav-toggle")/, '\n' + tag.trimEnd() + '$1$2');

@@ -30,6 +30,19 @@ date: 2026-10-24 08:50:00
   </div>
 </div>
 
+<section class="ht-founder" aria-labelledby="founder-name">
+  <div class="ht-founder__portrait">
+    <img src="../images/founder-zhang-suhao.jpg" alt="洹拓科技创始人张素豪" width="900" height="900" loading="lazy" decoding="async">
+  </div>
+  <div class="ht-founder__content">
+    <span class="ht-kicker">创始人</span>
+    <h2 id="founder-name" class="ht-founder__name">张素豪</h2>
+    <p class="ht-founder__role">洹拓科技创始人</p>
+    <p class="ht-founder__lead">让 AI 进入真实业务，把方案交付成能运行、能验收、能持续迭代的系统。</p>
+    <p>张素豪创立洹拓科技，以“把 AI 从演示做成生产力”为方向，推动团队面向企业真实需求，推进技术研发与项目交付。</p>
+  </div>
+</section>
+
 <div class="section-head" style="margin-top: 64px;">
   <h2>我们是这样组织的</h2>
   <p>不看口号，看能交付的结构</p>
