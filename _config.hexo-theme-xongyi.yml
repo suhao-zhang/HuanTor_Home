@@ -23,13 +23,6 @@ brand:
 # ------------------------------------------------------------
 menu:
   - { name: "首页", url: "/" }
-  - name: "关于我们"
-    url: "/about/"
-    children:
-      - { name: "公司介绍", url: "/about/" }
-      - { name: "发展历程", url: "/about/history/" }
-      - { name: "加入我们", url: "/about/careers/" }
-      - { name: "联系我们", url: "/contact/" }
   - name: "产品与服务"
     url: "/products/"
     children:
@@ -40,6 +33,13 @@ menu:
       - { name: "工业视觉与设备数据", url: "/solutions/industrial-vision-platform/" }
       - { name: "SaaS 与 GEO 方案", url: "/solutions/saas-and-geo/" }
   - { name: "新闻动态", url: "/news/" }
+  - name: "关于我们"
+    url: "/about/"
+    children:
+      - { name: "公司介绍", url: "/about/" }
+      - { name: "发展历程", url: "/about/history/" }
+      - { name: "加入我们", url: "/about/careers/" }
+      - { name: "联系我们", url: "/contact/" }
 
 nav_button:
   name: "技术咨询"
