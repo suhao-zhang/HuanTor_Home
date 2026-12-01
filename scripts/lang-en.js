@@ -10,15 +10,11 @@
  *
  * 做四件事（都只动 head / header / footer，英文页正文一律不碰）：
  *  1) en/** 页面：head 里的品牌名、og:site_name、JSON-LD 的 name 换成英文写法
- *  2) 所有页面：header 右侧注入语言切换按钮（中文页 → EN，英文页 → 中文）
+ *  2) 所有页面：header 右侧注入界面语言切换按钮
  *  3) 成对页面：注入 hreflang 三件套（zh-CN / en / x-default）与 og:locale
  *  4) en/** 页面：header 与 footer 两块的文字按表换英文
  *
- * 中英配对（互为一对，双向都能对上）：
- *   /about/     ↔ /en/            公司介绍 / Company Profile
- *   /products/  ↔ /en/services/   产品服务 / Products & Capabilities
- *   /contact/   ↔ /en/contact/    联系我们 / Contact
- * 首页不配英文对应页：/en/ 本身就是"公司"页，再造一个英文首页只会是空壳。
+ * 中英配对由 PAIRS 维护。首页不配英文对应页：/en/ 本身就是公司页。
  *
  * 加载顺序：本文件按字母序排在 meta-length.js 之前，所以第 4 步换完文字之后，
  * 描述标签仍会由 meta-length.js 用英文页自己的 front-matter description 覆盖，
@@ -29,8 +25,6 @@
 const PAIRS = {
   'about/index.html': 'en/index.html',
   'en/index.html': 'about/index.html',
-  'about/organization/index.html': 'en/organization/index.html',
-  'en/organization/index.html': 'about/organization/index.html',
   'about/history/index.html': 'en/history/index.html',
   'en/history/index.html': 'about/history/index.html',
   'about/careers/index.html': 'en/careers/index.html',
@@ -41,14 +35,13 @@ const PAIRS = {
   'en/contact/index.html': 'contact/index.html'
 };
 
-/* 英文页的导航与页脚：标签已经换成英文了，链接却还指着中文页（../about/organization/ 这种），
-   英文读者点 Organisation 会落到中文站。这张表把有英文对应页的链接改指过去，
+/* 英文页的导航与页脚：标签已经换成英文了，链接却还指着中文页，
+   英文读者会落到中文站。这张表把有英文对应页的链接改指过去，
    并统一成根绝对路径——英文页可能挂在任意深度，相对路径在这里最容易出错。
-   没有英文版的目标（news / archives / tech / sitemap / atom / robots / llms）保持原样，
+   没有英文版的目标（news / archives / sitemap / atom / robots / llms）保持原样，
    它们本来就是中文内容，指过去比放一个空英文壳诚实。 */
 const EN_HREF = {
   'about/': 'en/',
-  'about/organization/': 'en/organization/',
   'about/history/': 'en/history/',
   'about/careers/': 'en/careers/',
   'products/': 'en/services/',
@@ -72,16 +65,15 @@ const HEADER_MAP = {
   '首页': 'Home',
   '关于我们': 'About Us',
   '产品服务': 'Services',
+  '产品与服务': 'Products & Services',
   '新闻动态': 'News',
-  '技术栈': 'Tech Stack',
   '技术咨询': 'Get a Quote',
   '公司介绍': 'Company Profile',
-  '组织架构': 'Organisation',
   '发展历程': 'History',
   '加入我们': 'Careers',
   '联系我们': 'Contact',
-  // 产品服务下的二级菜单。OneGeo 与伴岛星云是产品名，不译；
-  // 它们指向的仍是中文产品页（没有英文版），与 News / Tech Stack 一个处理方式
+  // 产品与服务下的二级菜单。OneGeo 与伴岛星云是产品名，不译；
+  // 它们指向的仍是中文产品页（没有英文版），与 News 一个处理方式
   '全部产品与方案': 'All Products',
   '企业知识库与问答': 'Knowledge Base & Q&A',
   '工业视觉与设备数据': 'Industrial Vision',
@@ -223,9 +215,7 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
     });
 
     /* 2) header 与 footer：文字换英文、有对应页的链接改指英文页（正文一律不动）。
-          必须在注入语言切换按钮之前做完——切换按钮本身就在 header 里，
-          它指的中文页 /about/organization/ 会被 rewriteHrefs 当成普通链接改回英文页，
-          结果英文页上的"中文"按钮点回英文页自己。 */
+          语言切换按钮随后注入，避免它的静态属性被这里的链接改写误处理。 */
     out = out.replace(/<header[\s\S]*?<\/header>/, function (m) {
       return rewriteHrefs(swapBrand(mapAttrs(mapText(m, HEADER_MAP))));
     });

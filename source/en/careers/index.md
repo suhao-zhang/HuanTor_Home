@@ -1,13 +1,12 @@
 ---
 title: Careers
 lang: en
-description: "Join Xinxiang Huantuo Technology in Huixian, Henan. Four role tracks — algorithms and data, back-end and integration, front-end and mini-programs, implementation and operations — plus how hiring works here and what the day-to-day actually involves."
+description: "Join Xinxiang Huantuo Technology in Huixian, Henan. Four role tracks — algorithms and data, back-end and integration, front-end and mini-programs, implementation and operations — plus the four-step hiring process."
 date: 2026-10-26 03:42:00
 ---
 
 <nav class="ht-subnav" aria-label="About us">
   <a href="/en/">Company Profile</a>
-  <a href="/en/organization/">Organisation</a>
   <a href="/en/history/">History</a>
   <a href="/en/careers/" class="active">Careers</a>
   <a href="/en/contact/">Contact</a>
@@ -75,48 +74,12 @@ date: 2026-10-26 03:42:00
 </div>
 
 <div class="section-head" style="margin-top: 72px;">
-  <h2>How it is here</h2>
-  <p>Said up front, so nobody is disappointed after joining</p>
-</div>
-
-<div class="ht-modes ht-stagger">
-  <div class="ht-mode">
-    <h3>Builders decide</h3>
-    <p>Solutions are written by the people who will maintain them, not by people who never touch the code.</p>
-    <ul>
-      <li>Scoping, design and delivery usually the same people</li>
-      <li>No reporting material produced for its own sake</li>
-      <li>Technical trade-offs are argued out with reasons</li>
-    </ul>
-  </div>
-  <div class="ht-mode">
-    <h3>You touch real things</h3>
-    <p>Client sites, live data, production equipment — not practice projects.</p>
-    <ul>
-      <li>You see how a requirement changes three times</li>
-      <li>Model quality has an evaluation set; good or bad is a number</li>
-      <li>Systems run in someone else's machine room, so incidents are real</li>
-    </ul>
-  </div>
-  <div class="ht-mode">
-    <h3>What we will not promise</h3>
-    <p>Better to read it here than to be disappointed later.</p>
-    <ul>
-      <li>No guarantee of no overtime: releases have crunch</li>
-      <li>No guarantee of fully remote work: roles are based in Huixian, exceptions discussed</li>
-      <li>This page states no salary range or headcount — terms are set in the conversation and the contract</li>
-    </ul>
-  </div>
-</div>
-
-<div class="section-head" style="margin-top: 72px;">
   <h2>How to apply</h2>
   <p>Say which role you want, and attach something we can open</p>
 </div>
 
 <p class="section-more">
   <a class="btn btn--primary" href="/en/contact/">Contact<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-  <a class="btn btn--ghost" href="/en/organization/">Read the organisation first</a>
 </p>
 
 <!-- 待确认（与中文页 /about/careers/ 同步，没依据的一律没写）：

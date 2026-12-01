@@ -1,31 +1,16 @@
 ---
 title: History
 lang: en
-description: "A history page with only verifiable entries: the ICP filing for huant.ltd, the October 2026 relaunch focused on AI delivery, and the technical article library — plus how our capability developed in four stages, and what we refuse to publish."
+description: "A history page with only verifiable entries: the ICP filing for huant.ltd, the October 2026 relaunch focused on AI delivery, and the technical article library — plus how our capability developed in four stages."
 date: 2026-10-26 03:41:00
 ---
 
 <nav class="ht-subnav" aria-label="About us">
   <a href="/en/">Company Profile</a>
-  <a href="/en/organization/">Organisation</a>
   <a href="/en/history/" class="active">History</a>
   <a href="/en/careers/">Careers</a>
   <a href="/en/contact/">Contact</a>
 </nav>
-
-<div class="section-head section-head--left">
-  <h1>Only dates we can point to</h1>
-  <p>Nothing here is filled in with an unverifiable founding year or a client count</p>
-</div>
-
-<div class="about__text">
-  <p>Most company timelines run from a founding year to "recognised by the industry". This one is different by choice: an entry appears only if it can be checked in a public record — a filing number, a domain, a deployment log, published content. Everything else is described as capability rather than as a date.</p>
-</div>
-
-<div class="section-head" style="margin-top: 48px;">
-  <h2>Verifiable entries</h2>
-  <p>Three, each checkable outside this website</p>
-</div>
 
 <div class="ht-timeline ht-stagger">
   <div class="ht-step">
@@ -66,28 +51,6 @@ date: 2026-10-26 03:41:00
   <div class="ht-step">
     <div class="ht-step__head"><h3>Finally: operate it long-term</h3><span class="ht-step__tag">data flows back</span></div>
     <p>Go-live is the start: dashboards, alerting, knowledge-base upkeep, release cadence, GEO monitoring. Keeping something running is what turns a project into a product.</p>
-  </div>
-</div>
-
-<div class="section-head" style="margin-top: 72px;">
-  <h2>What this page leaves out</h2>
-  <p>Written down so it stays out</p>
-</div>
-
-<div class="ht-stack ht-stagger">
-  <div class="ht-stack__group">
-    <h3>Not published</h3>
-    <div class="ht-chips">
-      <span class="ht-chip">Founding year without a record</span><span class="ht-chip">Team size</span>
-      <span class="ht-chip">Number of clients served</span><span class="ht-chip">Transaction volume and growth rates</span>
-      <span class="ht-chip">Client names without permission</span><span class="ht-chip">"Industry leading" claims</span>
-    </div>
-  </div>
-  <div class="ht-stack__group">
-    <h3>What to look at instead</h3>
-    <div class="about__text">
-      <p>Method, structure and anything checkable. The cheap test of how good a delivery team is: describe a real scenario and see what comes back — the plan, the acceptance definition, and what they say they cannot do.</p>
-    </div>
   </div>
 </div>
 

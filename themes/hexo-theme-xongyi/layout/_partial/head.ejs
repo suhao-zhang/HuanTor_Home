@@ -19,6 +19,7 @@ var ogImage = page.cover || (brand.logo ? url_for(brand.logo) : '');
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="renderer" content="webkit">
   <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220">
   <% if (brand.favicon) { %>
   <link rel="icon" type="image/svg+xml" href="<%- url_for(brand.favicon) %>">
   <% } %>
@@ -61,7 +62,10 @@ var ogImage = page.cover || (brand.logo ? url_for(brand.logo) : '');
   <script>
     (function () {
       var t = 'light';
-      try { t = localStorage.getItem('xongyi-theme') || 'light'; } catch (e) {}
+      try {
+        t = localStorage.getItem('xongyi-theme') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (e) {}
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>

@@ -1,13 +1,12 @@
 ---
 title: 加入我们
 subtitle: 找一起把东西做完的人
-description: "加入新乡洹拓科技：算法与数据、后端与系统集成、前端与小程序、实施与运营四类角色的长期招聘方向，每类写明希望你已有什么、我们可以带什么；含从简历到定岗的四步流程、这边的工作方式说明，工作地点为河南省新乡市辉县市。本页不写薪资区间与编制，待遇以面谈和合同为准。"
+description: "加入新乡洹拓科技：算法与数据、后端与系统集成、前端与小程序、实施与运营四类角色的长期招聘方向，每类写明希望你已有什么、我们可以带什么；含从简历到定岗的四步流程，工作地点为河南省新乡市辉县市。本页不写薪资区间与编制，待遇以面谈和合同为准。"
 date: 2026-10-26 01:14:00
 ---
 
 <nav class="ht-subnav" aria-label="关于我们">
   <a href="../">公司介绍</a>
-  <a href="../organization/">组织架构</a>
   <a href="../history/">发展历程</a>
   <a href="./" class="active">加入我们</a>
   <a href="../../contact/">联系我们</a>
@@ -75,41 +74,6 @@ date: 2026-10-26 01:14:00
 </div>
 
 <div class="section-head" style="margin-top: 72px;">
-  <h2>这边的工作方式</h2>
-  <p>提前说清楚，比入职后失望好</p>
-</div>
-
-<div class="ht-modes ht-stagger">
-  <div class="ht-mode">
-    <h3>干活的人说了算</h3>
-    <p>方案由后面要维护它的人写，不由不写代码的人定。</p>
-    <ul>
-      <li>需求、方案、交付通常同一批人跟到底</li>
-      <li>不做只给领导看的汇报材料</li>
-      <li>技术取舍当场讲理由，可以吵</li>
-    </ul>
-  </div>
-  <div class="ht-mode">
-    <h3>会接触到真东西</h3>
-    <p>客户现场、真实数据、产线设备，不是练习项目。</p>
-    <ul>
-      <li>能看到需求是怎么被客户改口三次的全过程</li>
-      <li>模型效果有评估集，好坏有数</li>
-      <li>系统跑在别人机房，出事要真处理</li>
-    </ul>
-  </div>
-  <div class="ht-mode">
-    <h3>不承诺的事</h3>
-    <p>有些话这里先说明白，避免预期错位。</p>
-    <ul>
-      <li>不承诺固定不加班：交付节点前会有赶工</li>
-      <li>不承诺远程全职：岗位以辉县到岗为主，特殊情况面谈</li>
-      <li>本页不写薪资区间与编制，以面谈与合同为准</li>
-    </ul>
-  </div>
-</div>
-
-<div class="section-head" style="margin-top: 72px;">
   <h2>怎么投</h2>
   <p>直接说你想做哪一类，附上能点开看的东西</p>
 </div>
@@ -133,7 +97,6 @@ date: 2026-10-26 01:14:00
     <p style="color: var(--muted); margin-bottom: 18px;">也可以在联系我们页留言，注明"应聘 + 想做的方向"。简历与作品请自带可访问的链接，压缩包附件我们不一定打得开。</p>
     <p class="section-more" style="margin-top: 0; text-align: left;">
       <a class="btn btn--primary" href="../../contact/">去联系我们<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-      <a class="btn btn--ghost" href="../organization/">先看组织架构</a>
     </p>
   </div>
 </div>
@@ -143,4 +106,4 @@ date: 2026-10-26 01:14:00
      2) 投递邮箱——contact.email 目前为空，所以这页只给了电话和联系我们入口；
         有对公邮箱后在这里补一个 mailto: 按钮，并把 _config.hexo-theme-xongyi.yml 的 contact.email 一起填上。
      3) "小任务不用于商业交付"是我的措辞，如果实际会给报酬或会用于项目，请改成真实说法。
-     4) 是否真的不设专职销售岗、要不要单列"运营/内容"方向，与组织架构页一起核对。 -->
+     4) 是否真的不设专职销售岗、要不要单列"运营/内容"方向，需要单独核对。 -->

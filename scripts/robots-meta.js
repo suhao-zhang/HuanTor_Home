@@ -6,7 +6,7 @@
  * 这里只插一行标签，模式不匹配就原样返回，不会让构建失败。
  *
  * 策略（默认值，可被 front-matter 覆盖）：
- *   收录   首页、/about/ 及其子页、/products/、/news/、/tech/、/contact/、文章页、
+ *   收录   首页、/about/ 及其子页、/products/、/news/、/contact/、文章页、
  *          标签页与分类页的第 1 页
  *   不收录 纯粹的重复副本：/page/N/ 首页分页（企业模板下整页等于首页）、
  *          /news/page/N/、/archives/ 整棵归档树（含按月分页）、

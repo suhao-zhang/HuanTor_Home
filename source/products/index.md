@@ -141,10 +141,6 @@ date: 2026-10-24 08:50:00
     <span class="quicklink__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
     <span class="quicklink__name">SaaS 系统与 GEO 优化</span>
   </a>
-  <a class="quicklink" href="../tech/">
-    <span class="quicklink__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-    <span class="quicklink__name">技术栈与工程实践</span>
-  </a>
 </div>
 
 <p class="section-more">

@@ -393,6 +393,7 @@ article.page > .page-content { padding-top: 64px; }
 }
 
 /* ---------- 响应式 ---------- */
+.site-nav .menu-cta { display: none; }
 @media (max-width: 1024px) {
   .ht-stats, .ht-scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ht-modes { grid-template-columns: 1fr; }
@@ -406,7 +407,13 @@ article.page > .page-content { padding-top: 64px; }
 
   /* 移动端抽屉菜单：二级项直接平铺展开（抽屉里没有 hover），条目变多后允许滚动。
      主题的抽屉断点也是 860px，这里跟它对齐。 */
-  .site-nav.is-open { max-height: 82vh; overflow-y: auto; }
+  .site-header { padding-top: env(safe-area-inset-top); }
+  .site-nav { top: calc(var(--header-h) + env(safe-area-inset-top)); }
+  .site-nav.is-open {
+    max-height: min(82vh, 82dvh);
+    overflow-y: auto;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
   .site-nav .sub-menu {
     position: static; opacity: 1; visibility: visible; transform: none;
     min-width: 0; margin: 0; padding: 0 0 8px 12px;
@@ -416,12 +423,39 @@ article.page > .page-content { padding-top: 64px; }
   .site-nav .sub-menu a { padding: 10px 12px; font-size: 15px; border-radius: 0 8px 8px 0; border-left: 2px solid var(--border); }
   .site-nav .sub-menu a.active { border-left-color: var(--primary); }
   .menu-has-children > a .icon { display: none; }
+  .site-nav + .header-actions { margin-left: auto; gap: 8px; }
+  .icon-btn, .ht-lang-switch { min-width: 44px; height: 44px; }
+  .site-nav .menu-cta { display: block; }
+  .site-nav .menu-cta .btn { width: 100%; justify-content: center; margin: 4px 0 0; }
+  .back-to-top { right: calc(18px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .site-footer { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  .page-content table { display: block; overflow-x: auto; max-width: 100%; }
+  .page-content figure.highlight table { display: table; }
+  .post-content th, .post-content td, .page-content th, .page-content td { padding: 8px 10px; }
+  .archive-item { align-items: flex-start; gap: 10px; }
+  .archive-item__title { min-width: 0; overflow-wrap: anywhere; }
+  .form-row input, .form-row textarea { font-size: 16px; }
 }
+@media (max-width: 400px) {
+  .header-inner { gap: 10px; }
+  .header-actions { gap: 6px; }
+  .brand__logo { height: 32px; }
+}
+
 @media (max-width: 720px) {
   .ht-stack { grid-template-columns: 1fr; }
   .ht-scenes { grid-template-columns: 1fr; }
   .ht-stat b { font-size: 30px; }
 }
+
+/* ---------- 长文本与代码横向溢出 ---------- */
+.post-content code, .page-content code,
+.post-content a, .page-content a,
+.ht-404__term, .ht-news .ht-news__title { overflow-wrap: anywhere; }
+.page-content img { max-width: 100%; height: auto; }
+.page-content figure.highlight table { table-layout: fixed; }
+.page-content figure.highlight td.code { min-width: 0; }
+body.nav-open { overflow: hidden; }
 
 /* ---------- 减少动效偏好：全部直接显示 ---------- */
 @media (prefers-reduced-motion: reduce) {

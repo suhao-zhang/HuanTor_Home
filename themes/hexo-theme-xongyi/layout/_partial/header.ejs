@@ -51,6 +51,9 @@ if (root.slice(-1) !== '/') root += '/';
           <% } %>
         </li>
         <% }) %>
+        <% if (theme.nav_button && theme.nav_button.name) { %>
+        <li class="menu-cta"><a class="btn btn--primary btn--sm" href="<%- url_for(theme.nav_button.url) %>"><%= theme.nav_button.name %></a></li>
+        <% } %>
       </ul>
     </nav>
 

@@ -24,17 +24,23 @@
   var navToggle = doc.getElementById('nav-toggle');
   var siteNav = doc.getElementById('site-nav');
   if (navToggle && siteNav) {
-    navToggle.addEventListener('click', function () {
-      var open = siteNav.classList.toggle('is-open');
+    function setNav(open) {
+      siteNav.classList.toggle('is-open', open);
       navToggle.classList.toggle('is-open', open);
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'close menu' : 'menu');
+      document.body.classList.toggle('nav-open', open && window.matchMedia('(max-width: 860px)').matches);
+    }
+    navToggle.addEventListener('click', function () {
+      setNav(!siteNav.classList.contains('is-open'));
     });
-    // 点击菜单项后自动收起
     siteNav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        siteNav.classList.remove('is-open');
-        navToggle.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
+      if (e.target.closest('a')) setNav(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && siteNav.classList.contains('is-open')) {
+        setNav(false);
+        navToggle.focus();
       }
     });
   }
@@ -57,7 +63,8 @@
     window.addEventListener('scroll', onScrollTop, { passive: true });
     onScrollTop();
     backTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   }
 

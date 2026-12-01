@@ -1,31 +1,16 @@
 ---
 title: 发展历程
 subtitle: 只写有依据的时间点
-description: "新乡洹拓科技的发展历程：只收录可公开核对的节点——网站完成 ICP 备案（豫ICP备2025140588号）、2026 年 10 月官网上线并把对外定位收敛到 AI 工程化落地、技术专栏持续更新，另附能力演进的四个阶段，以及我们为什么不在这一页写没有凭据的数字。"
+description: "新乡洹拓科技的发展历程：只收录可公开核对的节点——网站完成 ICP 备案（豫ICP备2025140588号）、2026 年 10 月官网上线并把对外定位收敛到 AI 工程化落地、技术专栏持续更新，另附能力演进的四个阶段。"
 date: 2026-10-26 01:12:00
 ---
 
 <nav class="ht-subnav" aria-label="关于我们">
   <a href="../">公司介绍</a>
-  <a href="../organization/">组织架构</a>
   <a href="./" class="active">发展历程</a>
   <a href="../careers/">加入我们</a>
   <a href="../../contact/">联系我们</a>
 </nav>
-
-<div class="section-head section-head--left">
-  <h1>能核对的才往上写</h1>
-  <p>这一页只放有凭据的节点，没有的留空，不补"成立于某年、服务多少客户"这类没法核对的说法</p>
-</div>
-
-<div class="about__text">
-  <p>很多公司页面的时间线是从成立年份一路排到"荣获多项认可"。我们这里不是这种写法：能被公开记录核对的（备案号、域名、上线时间、已发布的内容）才写进时间线；剩下的用"我们走到哪一步了"来说，而不是编一串日期充数。</p>
-</div>
-
-<div class="section-head" style="margin-top: 48px;">
-  <h2>可核对的节点</h2>
-  <p>三条，都能在公开系统里查到</p>
-</div>
 
 <div class="ht-timeline ht-stagger">
   <div class="ht-step">
@@ -66,28 +51,6 @@ date: 2026-10-26 01:12:00
   <div class="ht-step">
     <div class="ht-step__head"><h3>最后能长期运营</h3><span class="ht-step__tag">数据回流</span></div>
     <p>上线只是开始：看板、告警、知识库维护、版本节奏、GEO 监测。能把一件事长期做下去，才从项目变成产品。</p>
-  </div>
-</div>
-
-<div class="section-head" style="margin-top: 72px;">
-  <h2>我们不在这一页写什么</h2>
-  <p>写出来是为了以后也不写</p>
-</div>
-
-<div class="ht-stack ht-stagger">
-  <div class="ht-stack__group">
-    <h3>不写的</h3>
-    <div class="ht-chips">
-      <span class="ht-chip">无凭据的成立年份</span><span class="ht-chip">团队规模数字</span>
-      <span class="ht-chip">服务客户数量</span><span class="ht-chip">交易规模与增长率</span>
-      <span class="ht-chip">未授权的案例名称</span><span class="ht-chip">"行业领先"类评价</span>
-    </div>
-  </div>
-  <div class="ht-stack__group">
-    <h3>换成什么</h3>
-    <div class="about__text">
-      <p>写方法、写结构、写能核对的东西。想知道我们做得怎么样，最好的办法是给一个真实场景让我们出方案并说明验收标准——这比看时间线便宜得多。</p>
-    </div>
   </div>
 </div>
 

@@ -4,11 +4,10 @@ const CN_TO_EN = {
   '首页': 'Home',
   '关于我们': 'About Us',
   '产品服务': 'Services',
+  '产品与服务': 'Products & Services',
   '新闻动态': 'News',
-  '技术栈': 'Tech Stack',
   '技术咨询': 'Get a Quote',
   '公司介绍': 'Company Profile',
-  '组织架构': 'Organisation',
   '发展历程': 'History',
   '加入我们': 'Careers',
   '联系我们': 'Contact',
@@ -166,11 +165,8 @@ const CN_TO_EN = {
   '浏览方式': 'Ways to browse',
   '安全与合规做到哪一步': 'Safety and compliance',
   '怎么做出来的': 'How it was built',
-  '可核对的节点': 'Verifiable milestones',
   '能力是怎么长出来的': 'How the capability developed',
-  '我们不在这一页写什么': 'What this page leaves out',
   '从投简历到定岗': 'From application to offer',
-  '这边的工作方式': 'How we work here',
   '怎么投': 'How to apply',
   '六个业务方向分别由谁主责': 'Who owns each capability',
   '三件事在图之外，靠机制保证': 'Three things ensured by process',
@@ -195,11 +191,10 @@ EN_TO_CN['Contact Us'] = '联系我们';
 EN_TO_CN['About Us'] = '关于我们';
 EN_TO_CN.Home = '首页';
 EN_TO_CN.Services = '产品服务';
+EN_TO_CN['Products & Services'] = '产品与服务';
 EN_TO_CN.News = '新闻动态';
-EN_TO_CN['Tech Stack'] = '技术栈';
 EN_TO_CN['Get a Quote'] = '技术咨询';
 EN_TO_CN['Company Profile'] = '公司介绍';
-EN_TO_CN.Organisation = '组织架构';
 EN_TO_CN.History = '发展历程';
 EN_TO_CN.Careers = '加入我们';
 EN_TO_CN['All Products'] = '全部产品与方案';
@@ -362,28 +357,26 @@ function translateText(text, lang) {
 function applyLanguage(lang) {
   const roots = Array.from(document.querySelectorAll(UI_SELECTOR));
   const seen = new WeakSet();
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  let node;
-  while ((node = walker.nextNode())) {
-    if (node.parentElement && node.parentElement.closest(UI_SELECTOR)) nodes.push(node);
-  }
 
-  nodes.forEach(function (textNode) {
-    if (seen.has(textNode)) return;
-    seen.add(textNode);
-    const raw = textNode.nodeValue || '';
-    const key = raw.trim();
-    if (!key) return;
-    if (!originals.has(textNode)) originals.set(textNode, raw);
-    const translated = translateText(key, lang);
-    if (translated !== key) {
-      textNode.nodeValue = raw.replace(key, translated);
-      translatedNodes.add(textNode);
-      if (textNode.parentElement) textNode.parentElement.setAttribute('lang', lang);
-    } else if (translatedNodes.has(textNode)) {
-      textNode.nodeValue = originals.get(textNode);
-      if (textNode.parentElement) textNode.parentElement.setAttribute('lang', lang);
+  roots.forEach(function (root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let textNode;
+    while ((textNode = walker.nextNode())) {
+      if (seen.has(textNode) || !textNode.parentElement) continue;
+      seen.add(textNode);
+      const raw = textNode.nodeValue || '';
+      const key = raw.trim();
+      if (!key) continue;
+      if (!originals.has(textNode)) originals.set(textNode, raw);
+      const translated = translateText(key, lang);
+      if (translated !== key) {
+        textNode.nodeValue = raw.replace(key, translated);
+        translatedNodes.add(textNode);
+        textNode.parentElement.setAttribute('lang', lang);
+      } else if (translatedNodes.has(textNode)) {
+        textNode.nodeValue = originals.get(textNode);
+        textNode.parentElement.setAttribute('lang', lang);
+      }
     }
   });
 

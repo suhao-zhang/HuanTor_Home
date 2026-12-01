@@ -7,7 +7,6 @@ date: 2026-10-26 03:05:00
 
 <nav class="ht-subnav" aria-label="About us">
   <a href="/en/" class="active">Company Profile</a>
-  <a href="/en/organization/">Organisation</a>
   <a href="/en/history/">History</a>
   <a href="/en/careers/">Careers</a>
   <a href="/en/contact/">Contact</a>
@@ -137,7 +136,7 @@ date: 2026-10-26 03:05:00
 <!-- 待确认（没有依据的一律没写）：
      1) 英文公司名 Xinxiang Huantuo Technology Co., Ltd. 是我按注册名直译的，
         如果合同/发票/公章上有既定英文名，以那个为准，全站替换一次即可。
-     2) 本页只覆盖"公司 + 六方向 + 交付流程"。组织架构、发展历程、招聘没有出英文版
+     2) 本页只覆盖"公司 + 六方向 + 交付流程"。发展历程、招聘没有出英文版
         （英文读者要看的就这三页），需要的话再补。
      3) 中文站的技术文章（五百余篇）没有英文版，所以英文段没有 News 入口——
         与其放一个空板块，不如不放。

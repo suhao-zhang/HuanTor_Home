@@ -7,7 +7,6 @@ date: 2026-10-26 03:07:00
 
 <nav class="ht-subnav" aria-label="About us">
   <a href="/en/">Company Profile</a>
-  <a href="/en/organization/">Organisation</a>
   <a href="/en/history/">History</a>
   <a href="/en/careers/">Careers</a>
   <a href="/en/contact/" class="active">Contact</a>

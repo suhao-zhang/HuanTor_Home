@@ -18,23 +18,12 @@ brand:
 
 # ------------------------------------------------------------
 # 导航
-# 关于我们带 children = 下拉二级菜单（主题 header.ejs 已本地改造支持，见那份文件的注释）。
-# 联系我们从一级菜单挪进了这里的子菜单，页面地址仍是 /contact/ 没动。
-# 注意：Hexo 对配置里的数组按下标深合并，主题默认是 5 项
-# （首页/关于我们/产品服务/新闻动态/联系我们），这里第 5 位换成技术栈后
-# 主题那条"联系我们"就被顶掉了，一级栏只剩 5 项。改动条数时记得对一下下标。
+# 产品与服务带 children = 下拉二级菜单（主题 header.ejs 已本地改造支持）。
+# 主题默认菜单与这里保持相同的 3 项，避免数组按下标合并时多出入口。
 # ------------------------------------------------------------
 menu:
   - { name: "首页", url: "/" }
-  - name: "关于我们"
-    url: "/about/"
-    children:
-      - { name: "公司介绍", url: "/about/" }
-      - { name: "组织架构", url: "/about/organization/" }
-      - { name: "发展历程", url: "/about/history/" }
-      - { name: "加入我们", url: "/about/careers/" }
-      - { name: "联系我们", url: "/contact/" }
-  - name: "产品服务"
+  - name: "产品与服务"
     url: "/products/"
     children:
       - { name: "全部产品与方案", url: "/products/" }
@@ -44,7 +33,6 @@ menu:
       - { name: "工业视觉与设备数据", url: "/solutions/industrial-vision-platform/" }
       - { name: "SaaS 与 GEO 方案", url: "/solutions/saas-and-geo/" }
   - { name: "新闻动态", url: "/news/" }
-  - { name: "技术栈", url: "/tech/" }
 
 nav_button:
   name: "技术咨询"

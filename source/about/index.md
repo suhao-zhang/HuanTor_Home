@@ -7,7 +7,6 @@ date: 2026-10-24 08:50:00
 
 <nav class="ht-subnav" aria-label="关于我们">
   <a href="./" class="active">公司介绍</a>
-  <a href="organization/">组织架构</a>
   <a href="history/">发展历程</a>
   <a href="careers/">加入我们</a>
   <a href="../contact/">联系我们</a>
