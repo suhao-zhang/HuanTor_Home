@@ -118,7 +118,7 @@
 })();
 
 /* ------------------------------------------------------------------
- * 全站动效增强（Apple 官网风格）：标题幕帘 / 图片幕帘 / 卡片光斑倾斜 /
+ * 全站动效增强（Apple 官网风格）：标题幕帘 / 图片渐显 / 卡片光斑倾斜 /
  * 磁吸按钮 / hero 视差 / 时间线生长 / 首页卡片错峰。
  * 两条硬性原则：
  *  1) 所有"隐藏态"（幕帘、裁切）只挂在 JS 运行时添加的类上，
@@ -166,12 +166,18 @@
       }
     );
 
-    /* 2) 图片幕帘：卡片封面、配图自上而下裁开 */
+    /* 2) 图片渐显：卡片封面、配图进入视口后淡入。
+          lazy 图片要等真正下载完（img.complete + naturalWidth）才允许动画，
+          否则渐显演完了画布还是空的，看起来就像封面丢失。 */
     Array.prototype.forEach.call(
       doc.querySelectorAll('.ht-media img, .post-card__cover img, .product-card__cover img, .about-contact__image, .ht-founder__portrait img'),
       function (img) {
         img.classList.add('ht-wipe');
-        onSeen(img, { threshold: 0.2, rootMargin: '0px 0px -5% 0px' });
+        if (img.complete && img.naturalWidth) img.classList.add('ht-ready');
+        else img.addEventListener('load', function () { img.classList.add('ht-ready'); }, { once: true });
+        /* 加载失败（404/断网）也别永久隐身：直接放行显示（此时就是普通的空图占位） */
+        img.addEventListener('error', function () { img.classList.add('ht-ready'); }, { once: true });
+        onSeen(img, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
       }
     );
 
@@ -236,7 +242,7 @@
         var vh = window.innerHeight || 1;
         if (heroImg) {
           var p = Math.min(window.scrollY / (vh * 0.9), 1);
-          /* 只动 transform：hero 图的幕帘动画走 clip-path，两者互不覆盖 */
+          /* hero 图入场渐显只动 opacity，transform 留给这里的视差 */
           heroImg.style.transform = 'translateY(' + (p * 46).toFixed(1) + 'px) scale(' + (1 + p * 0.05).toFixed(3) + ')';
         }
         if (tl) {
