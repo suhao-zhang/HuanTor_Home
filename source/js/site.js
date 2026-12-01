@@ -11,6 +11,13 @@
   }
 
   ready(function () {
+    /* 0) 补挂交错淡入：内容页里的时间线、技术栈标签、组织架构、合作模式网格
+          都是逐个子项出现的结构，复用上面 .ht-stagger 的编排，不用逐页改 Markdown */
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.ht-timeline, .ht-chips, .ht-stack, .ht-modes, .ht-scenes'),
+      function (el) { el.classList.add('ht-stagger'); }
+    );
+
     /* 1) 交错淡入容器：先加 ht-anim 才会启用隐藏样式，
           JS 没执行时页面内容照常完整显示 */
     var groups = Array.prototype.slice.call(document.querySelectorAll('.ht-stagger'));
@@ -105,6 +112,145 @@
       window.addEventListener('scroll', function () {
         if (!tick) { tick = true; requestAnimationFrame(update); }
       }, { passive: true });
+      update();
+    }
+  });
+})();
+
+/* ------------------------------------------------------------------
+ * 全站动效增强（Apple 官网风格）：标题幕帘 / 图片幕帘 / 卡片光斑倾斜 /
+ * 磁吸按钮 / hero 视差 / 时间线生长 / 首页卡片错峰。
+ * 两条硬性原则：
+ *  1) 所有"隐藏态"（幕帘、裁切）只挂在 JS 运行时添加的类上，
+ *     脚本没跑起来时内容照常完整显示，与上面 ht-stagger 同一套兜底逻辑；
+ *  2) 标题动画只整体包一层 span，绝不拆分文本节点——
+ *     ui-i18n.js 的中英词典靠完整文本节点匹配，拆词会让切换失效。
+ * prefers-reduced-motion：直接整体跳过，纯 CSS 部分由 site.css 末尾的
+ * 同名媒体查询关掉，页面以静态形态呈现。
+ * ---------------------------------------------------------------- */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  /* 进入视口时给元素加 ht-seen（一次性），无 IntersectionObserver 时立即触发 */
+  function onSeen(el, opts) {
+    if (!('IntersectionObserver' in window)) { el.classList.add('ht-seen'); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('ht-seen'); io.unobserve(e.target); }
+      });
+    }, opts || { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+    io.observe(el);
+  }
+
+  ready(function () {
+    if (reduce) return;
+    var doc = document;
+
+    /* 1) 标题幕帘：整段内容包进 span，进入视口后自下升入裁切窗口 */
+    Array.prototype.forEach.call(
+      doc.querySelectorAll('.section-head h2, article.page .page-content h2, .ht-founder__name'),
+      function (h) {
+        var span = doc.createElement('span');
+        span.className = 'ht-line';
+        while (h.firstChild) span.appendChild(h.firstChild);
+        h.appendChild(span);
+        h.classList.add('ht-lines');
+        onSeen(h, { threshold: 0.5 });
+      }
+    );
+
+    /* 2) 图片幕帘：卡片封面、配图自上而下裁开 */
+    Array.prototype.forEach.call(
+      doc.querySelectorAll('.ht-media img, .post-card__cover img, .product-card__cover img, .about-contact__image, .ht-founder__portrait img'),
+      function (img) {
+        img.classList.add('ht-wipe');
+        onSeen(img, { threshold: 0.2, rootMargin: '0px 0px -5% 0px' });
+      }
+    );
+
+    /* 3) 首页网格错峰：给主题 .reveal 的卡片按位置加递增延迟 */
+    Array.prototype.forEach.call(
+      doc.querySelectorAll('.services__grid, .products__grid, .post-grid, .quicklinks__grid'),
+      function (g) {
+        Array.prototype.forEach.call(g.children, function (c, i) {
+          c.style.transitionDelay = (Math.min(i, 6) * 0.09).toFixed(2) + 's';
+        });
+      }
+    );
+
+    /* 4) 卡片：指针跟随光斑 + 3D 微倾斜（仅精确指针，触屏不绑） */
+    if (fine) {
+      Array.prototype.forEach.call(
+        doc.querySelectorAll('.service-card, .product-card, .post-card, .ht-mode, .ht-scene, .ht-stat, .quicklink'),
+        function (card) {
+          card.classList.add('ht-glow', 'ht-tilt');
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width;
+            var py = (e.clientY - r.top) / r.height;
+            card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+            card.style.transition = 'transform .12s ease-out';
+            card.style.transform = 'perspective(760px) rotateX(' + ((0.5 - py) * 5).toFixed(2) + 'deg) rotateY(' +
+              ((px - 0.5) * 6).toFixed(2) + 'deg) translateY(-5px)';
+          });
+          card.addEventListener('pointerleave', function () {
+            card.style.transition = 'transform .5s cubic-bezier(.22,.61,.36,1)';
+            card.style.transform = '';
+          });
+        }
+      );
+
+      /* 5) 磁吸按钮：主 CTA 随指针轻微吸附 */
+      Array.prototype.forEach.call(
+        doc.querySelectorAll('.hero__actions .btn, .cta-band .btn'),
+        function (b) {
+          b.addEventListener('pointermove', function (e) {
+            var r = b.getBoundingClientRect();
+            b.style.transition = 'transform .12s ease-out';
+            b.style.transform = 'translate(' +
+              ((e.clientX - r.left - r.width / 2) * 0.14).toFixed(1) + 'px,' +
+              ((e.clientY - r.top - r.height / 2) * 0.22).toFixed(1) + 'px)';
+          });
+          b.addEventListener('pointerleave', function () {
+            b.style.transition = 'transform .45s cubic-bezier(.22,.61,.36,1)';
+            b.style.transform = '';
+          });
+        }
+      );
+    }
+
+    /* 6) 滚动联动：hero 配图视差 + 时间线竖线随滚动生长 */
+    var heroImg = doc.querySelector('.hero__media img');
+    var tl = doc.querySelector('.ht-timeline');
+    if (heroImg || tl) {
+      var ticking = false;
+      var update = function () {
+        var vh = window.innerHeight || 1;
+        if (heroImg) {
+          var p = Math.min(window.scrollY / (vh * 0.9), 1);
+          /* 只动 transform：hero 图的幕帘动画走 clip-path，两者互不覆盖 */
+          heroImg.style.transform = 'translateY(' + (p * 46).toFixed(1) + 'px) scale(' + (1 + p * 0.05).toFixed(3) + ')';
+        }
+        if (tl) {
+          var r = tl.getBoundingClientRect();
+          var prog = (vh * 0.7 - r.top) / (r.height || 1);
+          tl.style.setProperty('--ht-tl', Math.max(0.04, Math.min(prog, 1)).toFixed(3));
+        }
+        ticking = false;
+      };
+      var onScroll = function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
       update();
     }
   });
