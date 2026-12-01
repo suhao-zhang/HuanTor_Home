@@ -5,13 +5,6 @@ description: "加入新乡洹拓科技：算法与数据、后端与系统集成
 date: 2026-10-26 01:14:00
 ---
 
-<nav class="ht-subnav" aria-label="关于我们">
-  <a href="../">公司介绍</a>
-  <a href="../history/">发展历程</a>
-  <a href="./" class="active">加入我们</a>
-  <a href="../../contact/">联系我们</a>
-</nav>
-
 <div class="section-head section-head--left">
   <h1>四类角色，长期在看</h1>
   <p>工作地点：河南省新乡市辉县市金城百货四楼</p>

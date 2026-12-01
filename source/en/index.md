@@ -5,13 +5,6 @@ description: "Xinxiang Huantuo Technology Co., Ltd. is an AI application and sof
 date: 2026-10-26 03:05:00
 ---
 
-<nav class="ht-subnav" aria-label="About us">
-  <a href="/en/" class="active">Company Profile</a>
-  <a href="/en/history/">History</a>
-  <a href="/en/careers/">Careers</a>
-  <a href="/en/contact/">Contact</a>
-</nav>
-
 <div class="section-head section-head--left">
   <h1>We put large models on the production line</h1>
   <p>Registered in Huixian, Xinxiang, Henan. One team takes a project from requirements to operations.</p>

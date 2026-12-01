@@ -5,13 +5,6 @@ description: "新乡洹拓科技的发展历程：只收录可公开核对的节
 date: 2026-10-26 01:12:00
 ---
 
-<nav class="ht-subnav" aria-label="关于我们">
-  <a href="../">公司介绍</a>
-  <a href="./" class="active">发展历程</a>
-  <a href="../careers/">加入我们</a>
-  <a href="../../contact/">联系我们</a>
-</nav>
-
 <div class="ht-timeline ht-stagger">
   <div class="ht-step">
     <div class="ht-step__head"><h3>网站完成 ICP 备案</h3><span class="ht-step__tag">2025 年内</span></div>

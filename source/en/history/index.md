@@ -5,13 +5,6 @@ description: "A history page with only verifiable entries: the ICP filing for hu
 date: 2026-10-26 03:41:00
 ---
 
-<nav class="ht-subnav" aria-label="About us">
-  <a href="/en/">Company Profile</a>
-  <a href="/en/history/" class="active">History</a>
-  <a href="/en/careers/">Careers</a>
-  <a href="/en/contact/">Contact</a>
-</nav>
-
 <div class="ht-timeline ht-stagger">
   <div class="ht-step">
     <div class="ht-step__head"><h3>ICP filing completed</h3><span class="ht-step__tag">within 2025</span></div>

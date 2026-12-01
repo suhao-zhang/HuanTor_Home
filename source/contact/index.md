@@ -5,13 +5,6 @@ description: "联系新乡洹拓科技有限公司：电话 400-829-9957，地�
 date: 2026-10-24 08:50:00
 ---
 
-<nav class="ht-subnav" aria-label="关于我们">
-  <a href="../about/">公司介绍</a>
-  <a href="../about/history/">发展历程</a>
-  <a href="../about/careers/">加入我们</a>
-  <a href="./" class="active">联系我们</a>
-</nav>
-
 <div class="section-head section-head--left">
   <h1>联系我们</h1>
   <p>说清场景和数据现状，我们给可落地的方案与报价</p>

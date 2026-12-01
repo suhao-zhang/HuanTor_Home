@@ -5,13 +5,6 @@ description: "新乡洹拓科技有限公司介绍：我们是谁、把 AI 从�
 date: 2026-10-24 08:50:00
 ---
 
-<nav class="ht-subnav" aria-label="关于我们">
-  <a href="./" class="active">公司介绍</a>
-  <a href="history/">发展历程</a>
-  <a href="careers/">加入我们</a>
-  <a href="../contact/">联系我们</a>
-</nav>
-
 <div class="about__inner">
   <div class="about__media ht-media">
     <img src="../images/about.svg" alt="新乡洹拓科技" loading="lazy">

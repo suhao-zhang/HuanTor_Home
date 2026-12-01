@@ -5,13 +5,6 @@ description: "Contact Xinxiang Huantuo Technology Co., Ltd. in Huixian, Henan, C
 date: 2026-10-26 03:07:00
 ---
 
-<nav class="ht-subnav" aria-label="About us">
-  <a href="/en/">Company Profile</a>
-  <a href="/en/history/">History</a>
-  <a href="/en/careers/">Careers</a>
-  <a href="/en/contact/" class="active">Contact</a>
-</nav>
-
 <div class="section-head section-head--left">
   <h1>Get in touch</h1>
   <p>Describe the scenario and the state of your data. We come back with something buildable.</p>

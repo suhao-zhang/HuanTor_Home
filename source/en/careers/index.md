@@ -5,13 +5,6 @@ description: "Join Xinxiang Huantuo Technology in Huixian, Henan. Four role trac
 date: 2026-10-26 03:42:00
 ---
 
-<nav class="ht-subnav" aria-label="About us">
-  <a href="/en/">Company Profile</a>
-  <a href="/en/history/">History</a>
-  <a href="/en/careers/" class="active">Careers</a>
-  <a href="/en/contact/">Contact</a>
-</nav>
-
 <div class="section-head section-head--left">
   <h1>Four roles, always worth a conversation</h1>
   <p>Location: 4F, Jincheng Department Store, Huixian, Xinxiang, Henan, China</p>
